@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BT AC Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#B41E1E;
+    --red-dark:#7E1414;
+    --ink:#241A16;
+    --paper:#FBEEE4;
+    --card:#FFFFFF;
+    --gold:#C98A2C;
+    --line: rgba(36,26,22,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+
+  .hero{
+    background:var(--red);
+    color:#fff;
+    padding:36px 20px 28px;
+    border-radius:0 0 28px 28px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-60px; right:-60px;
+    width:180px; height:180px;
+    border:14px solid rgba(255,255,255,0.12);
+    border-radius:32px;
+    transform:rotate(18deg);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-70px; left:-40px;
+    width:140px; height:140px;
+    border:14px solid rgba(255,255,255,0.10);
+    border-radius:32px;
+    transform:rotate(-12deg);
+  }
+  .hero h1{
+    font-family:'Poppins',sans-serif;
+    font-weight:900;
+    font-size:clamp(1.5rem, 7vw, 2.3rem);
+    letter-spacing:0.3px;
+    margin:0 0 6px;
+    position:relative;
+  }
+  .hero h1 .ac{
+    display:inline-block;
+    font-size:0.42em;
+    vertical-align:middle;
+    background:#fff;
+    color:var(--red-dark);
+    padding:3px 10px;
+    border-radius:8px;
+    margin-right:8px;
+    transform:translateY(-4px);
+  }
+  .hero p{
+    margin:0;
+    font-size:0.95rem;
+    opacity:0.9;
+    position:relative;
+    font-weight:500;
+  }
+  .hero .tag{
+    display:inline-block;
+    margin-top:14px;
+    padding:6px 16px;
+    background:rgba(255,255,255,0.16);
+    border-radius:999px;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:600;
+    position:relative;
+  }
+
+  .nav-wrap{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--paper);
+    padding:12px 0 10px;
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:0 16px;
+    scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{display:none;}
+  .nav a{
+    flex:0 0 auto;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:0.82rem;
+    font-weight:600;
+    white-space:nowrap;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .nav a.active{
+    background:var(--red);
+    color:#fff;
+    border-color:var(--red);
+  }
+
+  main{max-width:640px; margin:0 auto; padding:8px 16px 0;}
+
+  section.cat{
+    padding-top:26px;
+    scroll-margin-top:64px;
+  }
+  .cat-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .cat-head h2{
+    font-family:'Poppins',sans-serif;
+    font-weight:800;
+    font-size:1.5rem;
+    color:var(--red-dark);
+    margin:0;
+  }
+  .cat-head .rule{
+    flex:1;
+    height:2px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 12px);
+  }
+
+  .subhead{
+    font-weight:700;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.07em;
+    color:var(--gold);
+    margin:18px 0 8px;
+  }
+  .subhead:first-of-type{margin-top:6px;}
+
+  .item{
+    padding:9px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .item-row{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .item-name{
+    font-weight:600;
+    font-size:0.98rem;
+  }
+  .item-dots{
+    flex:1;
+    border-bottom:1px dotted rgba(36,26,22,0.28);
+    transform:translateY(-3px);
+  }
+  .item-price{
+    font-weight:700;
+    font-size:0.98rem;
+    color:var(--red-dark);
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .item-desc{
+    font-size:0.82rem;
+    color:rgba(36,26,22,0.65);
+    margin-top:2px;
+  }
+
+  .gst{
+    text-align:center;
+    font-size:0.78rem;
+    color:rgba(36,26,22,0.55);
+    margin:34px 0 10px;
+    padding:0 10px;
+  }
+
+  .download{
+    margin:26px 0 10px;
+    text-align:center;
+  }
+  .download a{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--ink);
+    color:#fff;
+    text-decoration:none;
+    padding:15px 26px;
+    border-radius:14px;
+    font-weight:700;
+    font-size:1rem;
+    box-shadow:0 6px 16px rgba(36,26,22,0.22);
+  }
+  .download a svg{width:20px; height:20px; fill:#fff;}
+  .download p{
+    font-size:0.78rem;
+    color:rgba(36,26,22,0.55);
+    margin:10px 0 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1><span class="ac">AC</span>BREAK TIME MENU</h1>
+  <p>Breakfast &middot; Quick Bites &middot; Mains &middot; Beverages</p>
+  <span class="tag">Air-conditioned seating &middot; download at the bottom</span>
+</div>
+
+<div class="nav-wrap">
+  <nav class="nav" id="catNav">
+    <a href="#breakfast">Breakfast</a>
+    <a href="#quickbites">Quick Bites</a>
+    <a href="#noodles">Noodles &amp; Pasta</a>
+    <a href="#mains">Chicken &amp; Mains</a>
+    <a href="#rice">Rice &amp; Meals</a>
+    <a href="#soups">Soups</a>
+    <a href="#salads">Salads, Curries &amp; Indian</a>
+    <a href="#drinks">Beverages</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- BREAKFAST -->
+<section class="cat" id="breakfast">
+  <div class="cat-head"><h2>Breakfast</h2><div class="rule"></div></div>
+
+  <div class="item"><div class="item-row"><span class="item-name">Mas Huni</span><span class="item-dots"></span><span class="item-price">60</span></div><div class="item-desc">Served with Roshi or a Dish, &amp; Tea or Coffee</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Rihaakuru</span><span class="item-dots"></span><span class="item-price">60</span></div><div class="item-desc">Served with Roshi or a Dish, &amp; Tea or Coffee</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Theluli Rihaakuru</span><span class="item-dots"></span><span class="item-price">60</span></div><div class="item-desc">Served with Roshi or a Dish, &amp; Tea or Coffee</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Kulhimas &amp; Roshi</span><span class="item-dots"></span><span class="item-price">55</span></div><div class="item-desc">Served with Roshi or a Dish, &amp; Tea or Coffee</div></div>
+
+  <div class="subhead">Combo</div>
+  <div class="item"><div class="item-row"><span class="item-name">Continental</span><span class="item-dots"></span><span class="item-price">60</span></div><div class="item-desc">Bread served with chicken sausage &amp; sunny side egg, or choice of egg, butter, jam &amp; tea or coffee</div></div>
+
+  <div class="subhead">Ala Carte</div>
+  <div class="item"><div class="item-row"><span class="item-name">Omelet</span><span class="item-dots"></span><span class="item-price">10</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Sausage Omelet</span><span class="item-dots"></span><span class="item-price">35</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Cheese Omelet</span><span class="item-dots"></span><span class="item-price">40</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Omelet</span><span class="item-dots"></span><span class="item-price">45</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Molhu Bisgandu</span><span class="item-dots"></span><span class="item-price">40</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Onion-Chili Omelet</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+</section>
+
+<!-- QUICK BITES -->
+<section class="cat" id="quickbites">
+  <div class="cat-head"><h2>Quick Bites</h2><div class="rule"></div></div>
+
+  <div class="subhead">Pizza</div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Pizza</span><span class="item-dots"></span><span class="item-price">125</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Pizza</span><span class="item-dots"></span><span class="item-price">135</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Pizza</span><span class="item-dots"></span><span class="item-price">120</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Mix Pizza</span><span class="item-dots"></span><span class="item-price">145</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tandoori Chicken Pizza</span><span class="item-dots"></span><span class="item-price">135</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken &amp; Mushroom Pizza</span><span class="item-dots"></span><span class="item-price">135</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Mushroom Pizza</span><span class="item-dots"></span><span class="item-price">125</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Valhomas Pizza</span><span class="item-dots"></span><span class="item-price">115</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Vegetarian Pizza</span><span class="item-dots"></span><span class="item-price">125</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Seafood Pizza</span><span class="item-dots"></span><span class="item-price">180</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Margarita Pizza</span><span class="item-dots"></span><span class="item-price">120</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Salami Pizza</span><span class="item-dots"></span><span class="item-price">135</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Cheese Pizza</span><span class="item-dots"></span><span class="item-price">140</span></div></div>
+
+  <div class="subhead">Burgers</div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Slice Burger</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Slice Burger</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Patty Burger</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Patty Burger</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Patty Burger</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Crispy Chicken Burger</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Veg Burger</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+
+  <div class="subhead">Sandwiches</div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Club Sandwich</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Club Sandwich</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Club Sandwich</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Mix Club Sandwich</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Sandwich</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Sandwich</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Sandwich</span><span class="item-dots"></span><span class="item-price">20</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Sandwich Toast Tuna</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Sandwich Toast Chicken</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+
+  <div class="subhead">Submarine</div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Submarine</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Submarine</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tandoori Chicken Submarine</span><span class="item-dots"></span><span class="item-price">80</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Submarine</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Mix Submarine</span><span class="item-dots"></span><span class="item-price">85</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chili Chicken Submarine</span><span class="item-dots"></span><span class="item-price">85</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Veg Submarine</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+
+  <div class="subhead">Sweet Sensations</div>
+  <div class="item"><div class="item-row"><span class="item-name">Ice Cream Scoop</span><span class="item-dots"></span><span class="item-price">20</span></div><div class="item-desc">Chocolate, Strawberry or Vanilla</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fruit Salad</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Caramel Pudding</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Biscuit Pudding</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fruit Trifle</span><span class="item-dots"></span><span class="item-price">40</span></div><div class="item-desc">Fruit &amp; nut topping</div></div>
+</section>
+
+<!-- NOODLES & PASTA -->
+<section class="cat" id="noodles">
+  <div class="cat-head"><h2>Noodles &amp; Pasta</h2><div class="rule"></div></div>
+
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Fried Noodles</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Fried Noodles</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Fried Noodles</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Vegetable Fried Noodles</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Mixed Fried Noodles</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Valhomas Fried Noodles</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Seafood Fried Noodles</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Shrimp Fried Noodles</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Baamigoreng</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Mongolian Noodles</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Normal Noodles</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+
+  <div class="subhead">Pasta &amp; Spaghetti — choice of base 60</div>
+  <div class="item"><div class="item-row"><span class="item-name">Carbonara</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Bolognese</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Aglio Olio</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Seafood</span><span class="item-dots"></span><span class="item-price">95</span></div></div>
+</section>
+
+<!-- CHICKEN & MAINS -->
+<section class="cat" id="mains">
+  <div class="cat-head"><h2>Chicken &amp; Roshi Specials</h2><div class="rule"></div></div>
+
+  <div class="subhead">Whole Chicken</div>
+  <div class="item"><div class="item-row"><span class="item-name">Grill Garlic Chicken (800g / 900g / 1000g)</span><span class="item-dots"></span><span class="item-price">105 / 125 / 145</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Grilled Tandoori Chicken (800g / 900g / 1000g)</span><span class="item-dots"></span><span class="item-price">105 / 125 / 145</span></div></div>
+
+  <div class="subhead">Kottu Roshi</div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Kottu Roshi</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Kottu Roshi</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Valhomas Kottu Roshi</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Kottu Roshi</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Mix Kottu Roshi</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tomato Kottu Roshi</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+
+  <div class="subhead">Mains</div>
+  <div class="item"><div class="item-row"><span class="item-name">Fish &amp; Chips</span><span class="item-dots"></span><span class="item-price">65</span></div><div class="item-desc">Battered fried fish served with French fries</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken &amp; Chips</span><span class="item-dots"></span><span class="item-price">65</span></div><div class="item-desc">Battered fried chicken served with French fries</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chilli Chicken</span><span class="item-dots"></span><span class="item-price">100</span></div><div class="item-desc">Served with garlic rice or vegetable rice</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Grill Chicken</span><span class="item-dots"></span><span class="item-price">85</span></div><div class="item-desc">Served with garlic rice</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Cordon Bleu Rice</span><span class="item-dots"></span><span class="item-price">105</span></div><div class="item-desc">Fried chicken &amp; ham wrapped around cheese, served with garlic rice or vegetable rice</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Cordon Bleu &amp; Fries</span><span class="item-dots"></span><span class="item-price">90</span></div><div class="item-desc">Fried chicken &amp; ham wrapped around cheese, served with French fries</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Tikka</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Butter Chicken Portion</span><span class="item-dots"></span><span class="item-price">85</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chilli Chicken Portion</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Grilled Chicken Slice</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Grilled Fish Slice</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Grilled Beef Slice</span><span class="item-dots"></span><span class="item-price">35</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Deviled Chicken</span><span class="item-dots"></span><span class="item-price">85</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Grilled Lobster</span><span class="item-dots"></span><span class="item-price">500</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Grilled Crab</span><span class="item-dots"></span><span class="item-price">300</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fried Beef</span><span class="item-dots"></span><span class="item-price">105</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Paratha</span><span class="item-dots"></span><span class="item-price">15</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Roshi</span><span class="item-dots"></span><span class="item-price">5</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Grilled Beef &amp; Chips</span><span class="item-dots"></span><span class="item-price">100</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Jumbo Shrimp &amp; Chips</span><span class="item-dots"></span><span class="item-price">300</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Nuggets &amp; Chips</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+</section>
+
+<!-- RICE & MEALS -->
+<section class="cat" id="rice">
+  <div class="cat-head"><h2>Rice &amp; Meals</h2><div class="rule"></div></div>
+
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Fried Rice</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Fried Rice</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tuna Fried Rice</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Vegetable Fried Rice</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Mixed Fried Rice</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Valhomas Fried Rice</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Seafood Fried Rice</span><span class="item-dots"></span><span class="item-price">80</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Shrimp Fried Rice</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Indonesian Fried Rice</span><span class="item-dots"></span><span class="item-price">85</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Mongolian Fried Rice</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chef's Special Fried Rice</span><span class="item-dots"></span><span class="item-price">100</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Nasi Goreng</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Biriyani</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Kankun Beef</span><span class="item-dots"></span><span class="item-price">110</span></div><div class="item-desc">Choice of garlic rice or vegetable rice</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Kankun Chicken</span><span class="item-dots"></span><span class="item-price">100</span></div><div class="item-desc">Choice of garlic rice or vegetable rice</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Biryani</span><span class="item-dots"></span><span class="item-price">80</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Garlic Rice</span><span class="item-dots"></span><span class="item-price">45</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">White Rice</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Egg Fried Rice</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+</section>
+
+<!-- SOUPS -->
+<section class="cat" id="soups">
+  <div class="cat-head"><h2>In-House Soups</h2><div class="rule"></div></div>
+
+  <div class="item"><div class="item-row"><span class="item-name">Cream of Chicken Soup</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Cream of Mushroom Soup</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Vegetable Soup</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Noodles Soup</span><span class="item-dots"></span><span class="item-price">55</span></div><div class="item-desc">Choice of chicken or tuna, with noodles</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tom Yum Soup</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Pumpkin Soup</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Seafood Soup</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Soup</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Soup</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Shrimp Soup</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Tomato Soup</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Minestrone Soup</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Potato Cream Soup</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Shrimp Coconut Soup</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+</section>
+
+<!-- SALADS, CURRIES, INDIAN -->
+<section class="cat" id="salads">
+  <div class="cat-head"><h2>Salads, Curries &amp; Indian</h2><div class="rule"></div></div>
+
+  <div class="subhead">Salad</div>
+  <div class="item"><div class="item-row"><span class="item-name">Mix Salad</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Onion Salad</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fruit Salad</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Boiled Chicken Salad</span><span class="item-dots"></span><span class="item-price">110</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Steamed Vegetable</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fried Vegetable</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+
+  <div class="subhead">Curries</div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Curry</span><span class="item-dots"></span><span class="item-price">80</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fish Curry</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Curry</span><span class="item-dots"></span><span class="item-price">95</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Vegetable Curry</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Mugu Riha (Dhal Curry)</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+
+  <div class="subhead">Indian Cuisine</div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken</span><span class="item-dots"></span><span class="item-price">65</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Korma</span><span class="item-dots"></span><span class="item-price">75</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Beef Fry</span><span class="item-dots"></span><span class="item-price">105</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">French Fries Portion</span><span class="item-dots"></span><span class="item-price">40</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chilli Beef</span><span class="item-dots"></span><span class="item-price">95</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Deviled Beef</span><span class="item-dots"></span><span class="item-price">95</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Chicken Korma</span><span class="item-dots"></span><span class="item-price">100</span></div></div>
+</section>
+
+<!-- BEVERAGES -->
+<section class="cat" id="drinks">
+  <div class="cat-head"><h2>Beverages</h2><div class="rule"></div></div>
+
+  <div class="subhead">Healthy Juices</div>
+  <div class="item"><div class="item-row"><span class="item-name">Fresh Orange Juice</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fresh Apple Juice</span><span class="item-dots"></span><span class="item-price">40</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fresh Pineapple Juice</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fresh Guava Juice</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fresh Mango Juice</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fresh Watermelon Juice</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fresh Lemonade</span><span class="item-dots"></span><span class="item-price">45</span></div></div>
+
+  <div class="subhead">Cold</div>
+  <div class="item"><div class="item-row"><span class="item-name">Illy Crema</span><span class="item-dots"></span><span class="item-price">35</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Holsten Beer</span><span class="item-dots"></span><span class="item-price">42</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Ice Milo</span><span class="item-dots"></span><span class="item-price">40</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Ice Lemonade</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Coconut Juice</span><span class="item-dots"></span><span class="item-price">50</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Ice Coffee</span><span class="item-dots"></span><span class="item-price">35</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Floats</span><span class="item-dots"></span><span class="item-price">40</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Ice Lemon Tea</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Ice Milk</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+
+  <div class="subhead">Soft Drinks</div>
+  <div class="item"><div class="item-row"><span class="item-name">Served by Glass (Coke / Sprite)</span><span class="item-dots"></span><span class="item-price">16</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Coke Can</span><span class="item-dots"></span><span class="item-price">32.41</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Zero Coke Can</span><span class="item-dots"></span><span class="item-price">35</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Nescafe Latte Can</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Pepsi Can</span><span class="item-dots"></span><span class="item-price">32.41</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Bitter Lemon Can</span><span class="item-dots"></span><span class="item-price">32.41</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Holsten Beer Can</span><span class="item-dots"></span><span class="item-price">42</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Holsten Bottle</span><span class="item-dots"></span><span class="item-price">37.20</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Sprite Bottle</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+
+  <div class="subhead">Energy</div>
+  <div class="item"><div class="item-row"><span class="item-name">Red Bull</span><span class="item-dots"></span><span class="item-price">55</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">XL</span><span class="item-dots"></span><span class="item-price">45</span></div></div>
+
+  <div class="subhead">Milk Shakes</div>
+  <div class="item"><div class="item-row"><span class="item-name">Chocolate</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Vanilla</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Strawberry</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Oreo / Lavazza</span><span class="item-dots"></span><span class="item-price">80</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Fruit &amp; Nuts</span><span class="item-dots"></span><span class="item-price">85</span></div></div>
+
+  <div class="subhead">Mojito</div>
+  <div class="item"><div class="item-row"><span class="item-name">Red Bull Mojito</span><span class="item-dots"></span><span class="item-price">75</span></div><div class="item-desc">Passion fruit, blueberry, strawberry, grenadine, lemon, orange, watermelon or blue curacao</div></div>
+  <div class="item"><div class="item-row"><span class="item-name">XL Mojito</span><span class="item-dots"></span><span class="item-price">70</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Bitter Lemon Mojito</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Sprite Mojito</span><span class="item-dots"></span><span class="item-price">60</span></div></div>
+
+  <div class="subhead">Coffees</div>
+  <div class="item"><div class="item-row"><span class="item-name">Black Coffee</span><span class="item-dots"></span><span class="item-price">10</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Milk Coffee</span><span class="item-dots"></span><span class="item-price">14</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Ye'Ye' Coffee</span><span class="item-dots"></span><span class="item-price">10</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Lavazza Black</span><span class="item-dots"></span><span class="item-price">20</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Lavazza Milk</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Lavazza Soluble</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Espresso Single Shot</span><span class="item-dots"></span><span class="item-price">20</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Espresso Double Shot</span><span class="item-dots"></span><span class="item-price">35</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Cappuccino</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Latte Macchiato</span><span class="item-dots"></span><span class="item-price">45</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Illy Black</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Illy Milk</span><span class="item-dots"></span><span class="item-price">35</span></div></div>
+
+  <div class="subhead">Hot</div>
+  <div class="item"><div class="item-row"><span class="item-name">Black Tea</span><span class="item-dots"></span><span class="item-price">5</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Lemon Tea</span><span class="item-dots"></span><span class="item-price">15</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Green Tea</span><span class="item-dots"></span><span class="item-price">12</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Milk Tea</span><span class="item-dots"></span><span class="item-price">15</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Bombay Tea</span><span class="item-dots"></span><span class="item-price">20</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Hot Milk</span><span class="item-dots"></span><span class="item-price">20</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Hot Milo</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Hot Chocolate</span><span class="item-dots"></span><span class="item-price">30</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Masala Tea</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Cardamon Tea</span><span class="item-dots"></span><span class="item-price">25</span></div></div>
+  <div class="item"><div class="item-row"><span class="item-name">Ginger Tea</span><span class="item-dots"></span><span class="item-price">12</span></div></div>
+</section>
+
+<p class="gst">All prices are without GST &middot; 8% GST + service charge will be added to your bill</p>
+
+<div class="download">
+  <a href="BT_AC_menu_2026.pdf" download>
+    <svg viewBox="0 0 24 24"><path d="M12 16l-6-6h4V4h4v6h4l-6 6zM4 18h16v2H4z"/></svg>
+    Download Full Menu (PDF)
+  </a>
+  <p>Opens the printable version if you'd rather save or share it</p>
+</div>
+
+</main>
+
+<script>
+  const links = document.querySelectorAll('#catNav a');
+  const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+  const setActive = () => {
+    let idx = 0;
+    const y = window.scrollY + 90;
+    sections.forEach((s, i) => { if (s && s.offsetTop <= y) idx = i; });
+    links.forEach((l, i) => l.classList.toggle('active', i === idx));
+  };
+  document.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+  links.forEach(l => l.addEventListener('click', () => {
+    setTimeout(() => l.scrollIntoView({inline:'center', behavior:'smooth', block:'nearest'}), 300);
+  }));
+</script>
+
+</body>
+</html>
