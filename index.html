@@ -94,6 +94,71 @@
     position:relative;
   }
 
+  /* Search */
+  .search-wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:14px 16px 0;
+  }
+  .search-box{
+    position:relative;
+    display:flex;
+    align-items:center;
+  }
+  .search-box svg{
+    position:absolute;
+    left:14px;
+    width:18px;
+    height:18px;
+    fill:none;
+    stroke:rgba(36,26,22,0.45);
+    stroke-width:2;
+    pointer-events:none;
+  }
+  .search-box input{
+    width:100%;
+    font-family:'Work Sans', sans-serif;
+    font-size:0.95rem;
+    font-weight:500;
+    color:var(--ink);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 40px 12px 40px;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .search-box input:focus{
+    border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(180,30,30,0.12);
+  }
+  .search-box .clear-btn{
+    position:absolute;
+    right:8px;
+    width:26px;
+    height:26px;
+    border:none;
+    background:rgba(36,26,22,0.08);
+    border-radius:50%;
+    color:var(--ink);
+    font-size:0.85rem;
+    line-height:1;
+    cursor:pointer;
+    display:none;
+    align-items:center;
+    justify-content:center;
+  }
+  .search-box .clear-btn.show{display:flex;}
+  .no-results{
+    display:none;
+    text-align:center;
+    padding:40px 20px;
+    color:rgba(36,26,22,0.55);
+    font-size:0.92rem;
+  }
+  .no-results.show{display:block;}
+  .item.hide, .subhead.hide, section.cat.hide{display:none !important;}
+
   .nav-wrap{
     position:sticky;
     top:0;
@@ -236,6 +301,14 @@
   <span class="tag">Air-conditioned seating &middot; download at the bottom</span>
 </div>
 
+<div class="search-wrap">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input type="text" id="menuSearch" placeholder="Search the menu..." autocomplete="off">
+    <button class="clear-btn" id="clearSearch" aria-label="Clear search">&times;</button>
+  </div>
+</div>
+
 <div class="nav-wrap">
   <nav class="nav" id="catNav">
     <a href="#breakfast">Breakfast</a>
@@ -250,6 +323,8 @@
 </div>
 
 <main>
+
+<p class="no-results" id="noResults">No dishes found. Try a different search.</p>
 
 <!-- BREAKFAST -->
 <section class="cat" id="breakfast">
@@ -571,6 +646,65 @@
   links.forEach(l => l.addEventListener('click', () => {
     setTimeout(() => l.scrollIntoView({inline:'center', behavior:'smooth', block:'nearest'}), 300);
   }));
+
+  // Search
+  const searchInput = document.getElementById('menuSearch');
+  const clearBtn = document.getElementById('clearSearch');
+  const noResults = document.getElementById('noResults');
+  const navWrap = document.querySelector('.nav-wrap');
+  const catSections = document.querySelectorAll('section.cat');
+
+  function filterMenu(rawQuery) {
+    const q = rawQuery.trim().toLowerCase();
+    clearBtn.classList.toggle('show', q.length > 0);
+    navWrap.style.display = q ? 'none' : '';
+
+    if (!q) {
+      document.querySelectorAll('.item, .subhead, section.cat').forEach(el => el.classList.remove('hide'));
+      noResults.classList.remove('show');
+      return;
+    }
+
+    let anyVisible = false;
+
+    catSections.forEach(section => {
+      let sectionHasMatch = false;
+      const nodes = Array.from(section.children).filter(el => el.classList.contains('subhead') || el.classList.contains('item'));
+      let currentSubhead = null;
+      let subheadHasMatch = false;
+
+      nodes.forEach(node => {
+        if (node.classList.contains('subhead')) {
+          if (currentSubhead) currentSubhead.classList.toggle('hide', !subheadHasMatch);
+          currentSubhead = node;
+          subheadHasMatch = false;
+        } else if (node.classList.contains('item')) {
+          const name = node.querySelector('.item-name');
+          const desc = node.querySelector('.item-desc');
+          const text = (name ? name.textContent : '') + ' ' + (desc ? desc.textContent : '');
+          const match = text.toLowerCase().includes(q);
+          node.classList.toggle('hide', !match);
+          if (match) {
+            subheadHasMatch = true;
+            sectionHasMatch = true;
+            anyVisible = true;
+          }
+        }
+      });
+      if (currentSubhead) currentSubhead.classList.toggle('hide', !subheadHasMatch);
+
+      section.classList.toggle('hide', !sectionHasMatch);
+    });
+
+    noResults.classList.toggle('show', !anyVisible);
+  }
+
+  searchInput.addEventListener('input', () => filterMenu(searchInput.value));
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    filterMenu('');
+    searchInput.focus();
+  });
 </script>
 
 </body>
